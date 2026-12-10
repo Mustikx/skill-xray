@@ -16,7 +16,7 @@ The npm package contains the scanner's own rule strings, so `skill-xray` (and ot
 
 ## Install and a first scan
 
-Install with `npm install -g skill-xray`, or run without installing via `npx --yes skill-xray@0.1.1 check <target>`.
+Install with `npm install -g skill-xray`, or run without installing via `npx --yes skill-xray@0.1.1 check <target>`. In GitHub Actions, [skill-xray-action](https://github.com/yashgupta-11/skill-xray-action) (`uses: yashgupta-11/skill-xray-action@v1`) runs the static scan on a path in the repository and reports findings in code scanning.
 
 The agent skill alone installs with `npx skills add yashgupta-11/skill-xray --skill skill-xray`. In Claude Code, `/plugin marketplace add yashgupta-11/skill-xray` followed by `/plugin install skill-xray@skill-xray` installs the skill and the `presets/claude-code-hook.json` hook as a plugin.
 
