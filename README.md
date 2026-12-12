@@ -201,7 +201,7 @@ A bundled agent skill at `skills/skill-xray/SKILL.md` tells agents to run `skill
 
 ## Results
 
-Every number below comes from the result files in `bench/results/`, recorded before this release's last detection fixes (see [Caveats](#caveats)). The benchmark is MaliciousSkillBench (https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench, CC BY 4.0), using its source-disjoint split. In these tables, `block` is the verdict that exits 1 under the default `--fail-on high` (`HIGH` or `CRITICAL` for Cisco `skill-scanner`), `flag` is `block` or `review` (`MEDIUM` or above for Cisco `skill-scanner`), and FPR is the false positive rate on benign samples.
+Every number below comes from the result files in `bench/results/`, recorded with this release's code (see [Caveats](#caveats)). The benchmark is MaliciousSkillBench (https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench, CC BY 4.0), using its source-disjoint split. In these tables, `block` is the verdict that exits 1 under the default `--fail-on high` (`HIGH` or `CRITICAL` for Cisco `skill-scanner`), `flag` is `block` or `review` (`MEDIUM` or above for Cisco `skill-scanner`), and FPR is the false positive rate on benign samples.
 
 ### Like for like: static stage against Cisco's rules
 
