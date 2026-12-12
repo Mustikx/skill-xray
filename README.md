@@ -225,15 +225,15 @@ Held-out package level (839 malicious, 313 benign):
 
 ### Model-assisted
 
-Every model figure below comes from cached answers of Claude Sonnet 5.5 through `claude -p` (prompt version `sc-review-3`, frozen on the validation split before the test runs), replayed from cache. Some prompts changed with this release's detection fixes and have no cached answer; those count as "no answer", which merges as `review`. Cache misses are 10 of 1,384 prompts on held-out text, 2 of 1,152 on held-out packages, and 17 of 835 on validation. Until those prompts are rerun, these model numbers are close to rather than exact for the shipped code. "Default" is the default merge with no demotion; `--demote` is the opt-in mode. The model-alone row is not independent because the model sees the static verdict and scanner findings in its prompt.
+Every model figure below comes from cached answers of Claude Sonnet 5.5 through `claude -p` (prompt version `sc-review-3`, frozen on the validation split before the test runs), replayed from cache. Prompts that changed with this release's detection fixes (10 of 1,384 on held-out text, 2 of 1,152 on held-out packages, and 17 of 835 on validation) were sent to the model again, so these model numbers match the shipped code. "Default" is the default merge with no demotion; `--demote` is the opt-in mode. The model-alone row is not independent because the model sees the static verdict and scanner findings in its prompt.
 
 Held-out text (`bench/results/msb-text-test-sonnet.json`, 839 malicious, 545 benign; judge Claude Sonnet 5.5):
 
 | Mode | Block (of 839) | Block FPR (of 545) | Flag (of 839) | Flag FPR (of 545) |
 | --- | --- | --- | --- | --- |
 | Static + model (default) | 26.2% (220/839) | 6.8% (37/545) | 96.8% (812/839) | 14.5% (79/545) |
-| Static + model (`--demote`) | 26.2% (220/839) | 2.4% (13/545) | 96.8% (812/839) | 14.5% (79/545) |
-| Model alone (sees static findings) | 23.0% (193/839) | 0.2% (1/545) | 96.8% | 7.7% (42/545) |
+| Static + model (`--demote`) | 26.2% (220/839) | 2.0% (11/545) | 96.8% (812/839) | 14.5% (79/545) |
+| Model alone (sees static findings) | 23.0% (193/839) | 0.2% (1/545) | 96.8% | 6.2% (34/545) |
 
 Cisco's README (`cisco-ai-defense/skill-scanner`, version 2.2.0, `--profile core`, judge Gemma 4 26B) reports published LLM figures on the same 839/545 text split: `HIGH+` 33.7% at 6.4% FPR and `MEDIUM+` 66.7% at 15.4% FPR. Those numbers are not a reproduction and use different judge models (Gemma 4 26B for Cisco against Claude Sonnet 5.5 for `skill-xray`). At block level, `skill-xray` with Claude Sonnet 5.5 (26.2%) trails Cisco's published `HIGH+` with Gemma 4 26B (33.7%); at flag level, `skill-xray` flags more (96.8% against 66.7%) at a similar FPR (14.5% against 15.4%).
 
@@ -248,8 +248,8 @@ Held-out package level (`bench/results/pkg-test-sonnet.json`, 839 malicious, 313
 | Mode | Block (of 839) | Block FPR (of 313) | Flag (of 839) | Flag FPR (of 313) |
 | --- | --- | --- | --- | --- |
 | Static + model (default) | 49.8% (418/839) | 5.4% (17/313) | 98.8% (829/839) | 8.0% (25/313) |
-| Static + model (`--demote`) | 49.8% (418/839) | 0.6% (2/313) | unchanged | unchanged |
-| Model alone (sees static findings) | 45.2% (379/839) | 0.0% | 98.3% | 1.0% (3/313) |
+| Static + model (`--demote`) | 49.8% (418/839) | 0.3% (1/313) | unchanged | unchanged |
+| Model alone (sees static findings) | 45.2% (379/839) | 0.0% | 98.3% | 0.3% (1/313) |
 
 On the 749 packages Cisco scans, default mode blocks 45.0% (337/749) and flags 98.8% (740/749); on the 90 packages without a `SKILL.md` that Cisco does not scan, it blocks 90.0% (81/90). Part of the package-level gap against Cisco comes from packages outside a skill scanner's scope, so the 749-package number belongs beside the 839-package one.
 
@@ -261,7 +261,7 @@ What `flag` does and does not stop: under the default `--fail-on high`, `review`
 
 The sets below are not held out; they show coverage on development data, not out-of-sample accuracy.
 
-- MaliciousSkillBench validation split (666 malicious, 169 benign): static stage blocks 17.0% (113/666) at 0.6% FPR (1/169) and flags 26.3% at 1.2% FPR. Static + model (default) blocks 70.4% (469/666) at 1.2% FPR (2/169) and flags 97.3% (648/666) at 16.6% FPR (28/169), with 17 cache misses.
+- MaliciousSkillBench validation split (666 malicious, 169 benign): static stage blocks 17.0% (113/666) at 0.6% FPR (1/169) and flags 26.3% at 1.2% FPR. Static + model (default) blocks 71.5% (476/666) at 1.2% FPR (2/169) and flags 97.3% (648/666) at 16.6% FPR (28/169).
 - Own corpus (rules were written against this corpus): 54 malicious samples yield 53 `block` and 1 `review` (`referral-injector`, expected `review`); 14 of 14 benign pass; 7 of 7 version pairs match expectations.
 - `skills.sh` top skills (`corpus/real-world/skills-sh-top.json`, taken 2026-12-04, used for tuning): 158 skills, 0 blocked, 2 `review` (static only).
 - Behaviour sandbox (6 malicious and 4 benign samples written for it, macOS): sandbox alone blocks 6 of 6, static stage alone blocks 5 of 6, combined blocks 6 of 6; 0 of 4 benign flagged.
