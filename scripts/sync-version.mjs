@@ -17,6 +17,7 @@
 //                                     above (the plugin lives in its own folder so an install copies
 //                                     only that folder, not the corpus or a node_modules built from
 //                                     package-lock.json)
+//   plugins/skill-xray/plugin.json    the Agent Plugins manifest Copilot's marketplace reads: "version"
 //
 // Usage:
 //   node scripts/sync-version.mjs           rewrite the files (run after a version bump; npm
@@ -58,6 +59,12 @@ for (const f of readdirSync(join(root, 'presets')).filter((n) => n.endsWith('.js
 }
 const skill = readFileSync(join(root, 'skills', pkg.name, 'SKILL.md'), 'utf8').replace(PINNED, NPX);
 wanted.set(join(root, 'skills', pkg.name, 'SKILL.md'), skill);
+// The Agent Plugins manifest at the plugin root (plugin.json), which GitHub Copilot's plugin
+// marketplace reads. Its version follows the package for the same reason as Claude Code's, and
+// it names no command (Agent Plugins v1.0.0 has no hooks field), so it is left out of the
+// pinned-command check below.
+const agentPlugin = join(root, 'plugins', pkg.name, 'plugin.json');
+wanted.set(agentPlugin, readFileSync(agentPlugin, 'utf8').replace(/"version": "[^"]*"/, `"version": "${pkg.version}"`));
 {
   // The plugin's version decides when Claude Code offers users an update, so it follows the
   // package version too; a release that forgot it would leave plugin users on the old hook.
@@ -85,7 +92,7 @@ for (const [p, text] of wanted) {
 // Every preset and the skill must carry the pinned command at least once: an unpinned
 // `npx <name>` would fetch whatever version is latest at the time it runs.
 for (const [p] of wanted) {
-  if (p.endsWith('version.ts')) continue;
+  if (p.endsWith('version.ts') || p === agentPlugin) continue;
   const text = readFileSync(p, 'utf8');
   if (!text.includes(NPX)) {
     console.error(`sync-version: ${p.slice(root.length + 1)} has no "${NPX}" command`);

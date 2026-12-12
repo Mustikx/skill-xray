@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "skill-xray",
+  "version": "0.1.1",
+  "description": "Agent skill that has the agent run skill-xray on a skill, MCP server, MCP config or plugin before installing or updating it, and act on the pass, review or block verdict. Runs the skill-xray npm package with npx.",
+  "author": {
+    "name": "Yash Gupta"
+  },
+  "homepage": "https://github.com/yashgupta-11/skill-xray#readme",
+  "repository": "https://github.com/yashgupta-11/skill-xray",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-security",
+    "agent-skills",
+    "mcp-security",
+    "supply-chain-security"
+  ]
+}
