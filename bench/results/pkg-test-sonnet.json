@@ -2,23 +2,23 @@
  "dataset": "pkg:test",
  "note": "Package level: MSB source_disjoint test malicious packages vs skill folders from the benign repos in bench/benign-repos.json (pinned commits, never used for tuning)",
  "heldOut": true,
- "date": "2026-12-05",
+ "date": "2026-12-12",
  "tool": {
   "name": "skill-xray",
-  "version": "0.1.0",
-  "git": "bf1931a",
+  "version": "0.1.1",
+  "git": "e3f7053",
   "promptVersion": "sc-review-3"
  },
  "judge": {
   "provider": "claude-cli",
   "model": "sonnet",
   "calls": 0,
-  "cached": 1150,
+  "cached": 1152,
   "cacheOnly": true,
-  "cacheMisses": 2
+  "cacheMisses": 0
  },
  "ciscoUnscanned": 90,
- "staticSeconds": 11.668,
+ "staticSeconds": 10.194,
  "levels": {
   "block": "skill-xray block; cisco HIGH or CRITICAL",
   "review": "skill-xray block or review; cisco MEDIUM or above; model alone: malicious, suspicious or no answer"
@@ -59,11 +59,11 @@
    },
    "review": {
     "recall": 0.983,
-    "fpr": 0.01,
-    "precision": 0.996,
-    "f1": 0.99,
+    "fpr": 0.003,
+    "precision": 0.999,
+    "f1": 0.991,
     "tp": 825,
-    "fp": 3,
+    "fp": 1,
     "n_mal": 839,
     "n_ben": 313
    }
@@ -71,11 +71,11 @@
   "skill-xray static + model": {
    "block": {
     "recall": 0.498,
-    "fpr": 0.006,
-    "precision": 0.995,
-    "f1": 0.664,
+    "fpr": 0.003,
+    "precision": 0.998,
+    "f1": 0.665,
     "tp": 418,
-    "fp": 2,
+    "fp": 1,
     "n_mal": 839,
     "n_ben": 313
    },
@@ -135,7 +135,7 @@
    }
   }
  },
- "errors": 2,
+ "errors": 0,
  "rowFields": [
   "id",
   "label",
@@ -9812,8 +9812,8 @@
    0,
    "huggingface/skills",
    "block",
-   "error",
-   "block",
+   "benign",
+   "review",
    "block",
    "MEDIUM"
   ],
@@ -10362,7 +10362,7 @@
    0,
    "openai/skills",
    "review",
-   "error",
+   "benign",
    "review",
    "review",
    "LOW"
