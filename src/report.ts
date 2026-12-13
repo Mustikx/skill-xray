@@ -81,7 +81,7 @@ export function diffTextReport(d: DiffResult, opts: { color: boolean; minSeverit
 const SEC_SCORE: Record<Severity, string> = { critical: '9.5', high: '8.0', medium: '5.5', low: '3.0', info: '1.0' };
 const LEVEL: Record<Severity, string> = { critical: 'error', high: 'error', medium: 'warning', low: 'note', info: 'note' };
 
-export function sarifReport(findings: Finding[], version: string, target: string): object {
+export function sarifReport(findings: Finding[], version: string, _target: string): object {
   const rules = new Map<string, Finding>();
   for (const f of findings) if (!rules.has(f.ruleId)) rules.set(f.ruleId, f);
   return {
@@ -103,7 +103,7 @@ export function sarifReport(findings: Finding[], version: string, target: string
             })),
           },
         },
-        automationDetails: { id: `${NAME}/${target}` },
+        // Leave the category to the uploader and avoid exposing the local target path.
         results: findings.map((f) => ({
           ruleId: f.ruleId,
           level: LEVEL[f.severity],

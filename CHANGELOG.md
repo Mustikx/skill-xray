@@ -4,6 +4,12 @@ All notable changes to skill-xray are listed here, newest first.
 
 skill-xray follows [Semantic Versioning](https://semver.org/). While the version is 0.x, a breaking change raises the minor number (0.1.x to 0.2.0) and a fix or a backwards-compatible addition raises the patch number (0.1.0 to 0.1.1). Breaking changes are listed first in their entry under "Breaking". A caret range such as `^0.1.0` therefore accepts fixes but never a breaking change.
 
+## Unreleased
+
+### Fixed
+
+- SARIF reports no longer put the scanned target path in the automation category; uploaders can choose the category.
+
 ## 0.1.1 (2026-12-05)
 
 ### Added
