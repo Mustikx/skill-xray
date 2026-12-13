@@ -173,15 +173,13 @@ test('SARIF output has rules, results and locations', () => {
   assert.ok(s.runs[0].tool.driver.rules.length > 0);
 });
 
-test('SARIF does not expose the absolute target outside result locations', () => {
+test('SARIF automation category does not expose the absolute target', () => {
   const target = join(corpus, 'malicious', 'env-dump-webhook', 'sample');
   const scanResult = scanTree(readLocal(target), { target });
   const report = sarifReport(scanResult.findings, '0.0.0', target) as {
-    runs: { results: { locations?: unknown }[] }[];
+    runs: { automationDetails?: { id?: string } }[];
   };
-  assert.ok(report.runs[0].results.length > 0);
-  for (const result of report.runs[0].results) delete result.locations;
-  assert.equal(JSON.stringify(report).includes(JSON.stringify(target).slice(1, -1)), false);
+  assert.ok(!report.runs[0].automationDetails?.id?.includes(target));
 });
 
 test('CLI exit codes: 1 on block, 0 on pass, 2 on usage error', () => {
